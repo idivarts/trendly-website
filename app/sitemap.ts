@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/services', 0.8, 'monthly'),
     entry('/pricing', 0.9, 'monthly'),
     entry('/download', 0.8, 'monthly'),
+    entry('/download/desktop', 0.7, 'monthly'),
     entry('/about', 0.7, 'monthly'),
     entry('/tools', 0.8, 'weekly'),
     entry('/blog', 0.8, 'weekly'),

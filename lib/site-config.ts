@@ -44,6 +44,37 @@ export const APP_DOWNLOAD = {
 } as const;
 
 /**
+ * Trendly Studio — the desktop app, distributed by us rather than a store.
+ *
+ * The release pipeline publishes versioned artifacts for the updater and
+ * copies each to a name with no version in it. These are those copies:
+ * a page cannot link `trendly-studio-0.4.1-arm64.dmg`, because the page
+ * would have to be redeployed in step with every build and a link anyone
+ * pasted anywhere would rot.
+ */
+export const DESKTOP_DOWNLOAD = {
+  /**
+   * ⚠️ False until the first signed release is actually on the host.
+   *
+   * The URLs below are correct and the host is live, but nothing is
+   * behind them until macOS signing is in CI — and a download button
+   * that 404s is worse than one that is honestly not there yet. While
+   * this is false the page says the app is coming and links nothing.
+   */
+  AVAILABLE: false,
+  MAC_ARM: 'https://downloads.trendly.now/studio/latest/trendly-studio-arm64.dmg',
+  MAC_INTEL: 'https://downloads.trendly.now/studio/latest/trendly-studio-x64.dmg',
+  // ⚠️ x64, not amd64/x86_64. `artifactName` in electron-builder.yml is
+  // `trendly-studio-${version}-${arch}.${ext}` for every target, and
+  // electron-builder's ${arch} is "x64" — the deb's own package metadata
+  // says amd64, but the FILENAME does not.
+  LINUX_APPIMAGE: 'https://downloads.trendly.now/studio/latest/trendly-studio-x64.AppImage',
+  LINUX_DEB: 'https://downloads.trendly.now/studio/latest/trendly-studio-x64.deb',
+  LINUX_APPIMAGE_ARM: 'https://downloads.trendly.now/studio/latest/trendly-studio-arm64.AppImage',
+  LINUX_DEB_ARM: 'https://downloads.trendly.now/studio/latest/trendly-studio-arm64.deb',
+} as const;
+
+/**
  * KILL-SWITCH while the product is dev-only (features WIP, app lives only on the
  * dev site). When `true`, every Log in / Sign up / Start free / Get started CTA
  * that points to brands.trendly.now is hidden — and, where no "Book a demo"

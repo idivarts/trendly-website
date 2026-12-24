@@ -145,6 +145,19 @@ export default function Page() {
                 >
                   {DISABLE_LOGIN_SIGNUP ? 'Book a demo →' : 'Open the web app →'}
                 </a>
+                <div className="mt-4 border-t border-slate-100 pt-4">
+                  <div className="text-sm font-semibold text-slate-900">Making video?</div>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Trendly Studio is a desktop app for Mac and Linux that edits and renders on your
+                    own machine.
+                  </p>
+                  <a
+                    href="/download/desktop"
+                    className="mt-3 inline-flex text-sm font-semibold text-brand-700 underline-offset-2 hover:underline"
+                  >
+                    Trendly Studio for desktop →
+                  </a>
+                </div>
               </div>
             </div>
           </ScrollReveal>
